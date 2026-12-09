@@ -1,1 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmarShop | Modern E-Commerce Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* CSS Variables for Design Tokens */
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-surface: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+        }
+
+        /* Custom Scrollbar for Cart Drawer & Modals */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- ==========================================
+         1. STICKY HEADER & NAVIGATION
+    =========================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between h-auto py-3 md:h-20 md:py-0 gap-3">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20 group-hover:bg-brand-700 transition">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">Amar<span class="text-brand-600">Shop</span></span>
+                        <span class="hidden sm:block text-[10px] font-medium uppercase tracking-widest text-slate-400 -mt-1">Campus & Beyond</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar & Category Dropdown (Desktop & Mobile Full Width) -->
+                <div class="order-3 md:order-2 w-full md:w-auto md:flex-1 max-w-xl mx-auto">
+                    <div class="flex items-center bg-slate-100 rounded-xl border border-slate-200 focus-within:border-brand-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-500/20 transition overflow-hidden">
+                        <select id="header-category-select" aria-label="Filter by category" class="bg-transparent text-xs sm:text-sm font-medium text-slate-700 py-2.5 pl-3 pr-2 border-r border-slate-200 focus:outline-none cursor-pointer">
+                            <option value="All">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Books">Books</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                        <div class="relative flex-1 flex items-center">
+                            <input type="text" id="search-input" placeholder="Search laptops, books, watches..." class="w-full bg-transparent text-sm text-slate-800 placeholder-slate-400 py-2.5 px-3 focus:outline-none">
+                            <button id="clear-search-btn" class="hidden text-slate-400 hover:text-slate-600 px-2" title="Clear search">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            <span class="pr-3 text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Trigger Button -->
+                <div class="order-2 md:order-3 flex items-center gap-3">
+                    <button id="open-cart-btn" class="relative inline-flex items-center gap-2.5 bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition duration-200 shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center bg-brand-500 text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px]">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO BANNER
+    =========================================== -->
+    <section class="relative bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white overflow-hidden">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-100 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Student Discount Active: Use code <span class="text-white font-bold underline">STUDENT10</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                        Smart Tech & Essentials for <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-cyan-300">Modern Students</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Discover curated electronics, programming books, everyday fashion, and desk accessories delivered fast across Bangladesh with Cash on Delivery & bKash support.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products-section" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-brand-600/30 transition transform hover:-translate-y-0.5">
+                            <span>Shop Collection</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <button onclick="quickFilter('Electronics')" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/15 font-medium px-6 py-3.5 rounded-xl backdrop-blur-sm transition cursor-pointer">
+                            <span>Explore Gadgets</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 hidden sm:block">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="absolute -inset-2 rounded-3xl bg-gradient-to-r from-brand-500 to-cyan-500 opacity-30 blur-xl"></div>
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=AmarShop+Workspace'"
+                             alt="Tech Workspace" 
+                             class="relative rounded-2xl shadow-2xl border border-white/15 object-cover w-full h-72">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. MAIN CATALOG SECTION (FILTERS & GRID)
+    =========================================== -->
+    <main id="products-section" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Filter Pills & Sorting Controls Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+            <!-- Category Filter Pills -->
+            <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+                <button data-category="All" class="category-pill active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition cursor-pointer whitespace-nowrap">
+                    All Products
+                </button>
+                <button data-category="Electronics" class="category-pill px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-brand-600 transition cursor-pointer whitespace-nowrap">
+                    <i class="fa-solid fa-laptop mr-1.5 text-xs"></i>Electronics
+                </button>
+                <button data-category="Fashion" class="category-pill px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-brand-600 transition cursor-pointer whitespace-nowrap">
+                    <i class="fa-solid fa-shirt mr-1.5 text-xs"></i>Fashion
+                </button>
+                <button data-category="Books" class="category-pill px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-brand-600 transition cursor-pointer whitespace-nowrap">
+                    <i class="fa-solid fa-book mr-1.5 text-xs"></i>Books
+                </button>
+                <button data-category="Accessories" class="category-pill px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-brand-600 transition cursor-pointer whitespace-nowrap">
+                    <i class="fa-solid fa-headphones mr-1.5 text-xs"></i>Accessories
+                </button>
+            </div>
+
+            <!-- Result Count & Sort Dropdown -->
+            <div class="flex items-center justify-between sm:justify-end gap-3">
+                <span id="product-count-label" class="text-xs sm:text-sm text-slate-500 font-medium">Showing 8 products</span>
+                <div class="flex items-center gap-2">
+                    <label for="sort-select" class="text-xs sm:text-sm text-slate-500 hidden sm:inline">Sort:</label>
+                    <select id="sort-select" class="bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:border-brand-500 cursor-pointer">
+                        <option value="default">Default Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. PRODUCT GRID -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+            <!-- Product cards will be dynamically rendered here by JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-slate-200 mt-8">
+            <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">No matching products found</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">Try adjusting your search keywords or clearing the category filter to explore all available items.</p>
+            <button id="reset-filters-btn" class="mt-5 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl transition cursor-pointer">
+                Reset All Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-bag-shopping text-sm"></i>
+                    </div>
+                    <span class="text-lg font-bold text-white">AmarShop</span>
+                </div>
+                <p class="text-xs sm:text-sm text-center">
+                    Web Engineering Lab Assignment &bull; Built with HTML5, Tailwind CSS &amp; Vanilla JavaScript
+                </p>
+                <div class="flex items-center gap-4 text-sm">
+                    <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">bKash</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">COD</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">VISA / MC</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         5. PRODUCT QUICK VIEW MODAL
+    =========================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-all max-h-[90vh] flex flex-col">
+            <!-- Modal Top Bar -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                <span id="modal-category" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-brand-50 text-brand-600">Category</span>
+                <button id="close-product-modal" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div class="bg-slate-100 rounded-xl overflow-hidden aspect-square">
+                    <img id="modal-img" src="" alt="Product Image" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-4">
+                    <h2 id="modal-title" class="text-2xl font-bold text-slate-900 leading-snug">Product Title</h2>
+                    <div class="flex items-center gap-2">
+                        <div id="modal-rating" class="flex items-center text-amber-400 text-sm"></div>
+                        <span id="modal-reviews" class="text-xs text-slate-500 font-medium">(120 verified reviews)</span>
+                    </div>
+                    <div class="text-2xl font-extrabold text-brand-600" id="modal-price">৳0</div>
+                    <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed">Full product description goes here.</p>
+                    
+                    <!-- Key Specifications -->
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Key Specifications</h4>
+                        <ul id="modal-specs" class="text-xs text-slate-700 space-y-1.5 list-disc list-inside"></ul>
+                    </div>
+
+                    <!-- Quantity Selector & Add Button -->
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <div class="flex items-center border border-slate-200 rounded-xl bg-slate-50">
+                            <button id="modal-qty-minus" class="w-10 h-11 text-slate-600 hover:text-brand-600 font-bold transition cursor-pointer">-</button>
+                            <span id="modal-qty-val" class="w-10 text-center font-semibold text-sm">1</span>
+                            <button id="modal-qty-plus" class="w-10 h-11 text-slate-600 hover:text-brand-600 font-bold transition cursor-pointer">+</button>
+                        </div>
+                        <button id="modal-add-cart-btn" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-5 rounded-xl shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         6. SLIDE-OVER SHOPPING CART DRAWER
+    =========================================== -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs transition-opacity">
+        <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out">
+            
+            <!-- Drawer Header -->
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-brand-600 text-lg"></i>
+                    <h2 class="text-lg font-bold text-slate-900">Your Shopping Cart</h2>
+                    <span id="drawer-count-badge" class="text-xs font-bold bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">0 items</span>
+                </div>
+                <button id="close-cart-btn" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Dynamic cart items injected here -->
+            </div>
+
+            <!-- Empty Cart Placeholder -->
+            <div id="empty-cart-msg" class="hidden flex-1 flex flex-col items-center justify-center p-8 text-center">
+                <div class="w-20 h-20 rounded-full bg-slate-100 text-slate-300 flex items-center justify-center text-3xl mb-4">
+                    <i class="fa-solid fa-cart-arrow-down"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-800">Your cart is empty</h3>
+                <p class="text-xs text-slate-500 mt-1 max-w-xs">Looks like you haven't added anything to your cart yet. Start exploring our products!</p>
+                <button id="continue-shopping-btn" class="mt-5 px-5 py-2.5 bg-brand-600 text-white text-xs font-semibold rounded-xl hover:bg-brand-700 transition cursor-pointer">
+                    Browse Products
+                </button>
+            </div>
+
+            <!-- Cart Summary & Promo Code Footer -->
+            <div id="cart-footer" class="border-t border-slate-200 p-6 bg-slate-50 space-y-4">
+                <!-- Promo Code Input -->
+                <div>
+                    <label for="promo-input" class="block text-xs font-semibold text-slate-600 mb-1.5">Have a promo code? (Try <span class="text-brand-600 font-bold">STUDENT10</span>)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="promo-input" placeholder="Enter promo code" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm uppercase focus:outline-none focus:border-brand-500">
+                        <button id="apply-promo-btn" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-xl transition cursor-pointer">
+                            Apply
+                        </button>
+                    </div>
+                    <p id="promo-feedback" class="text-xs mt-1.5 hidden"></p>
+                </div>
+
+                <!-- Price Breakdown -->
+                <div class="space-y-1.5 text-sm border-t border-slate-200 pt-3">
+                    <div class="flex justify-between text-slate-600">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal" class="font-medium">৳0</span>
+                    </div>
+                    <div id="discount-row" class="hidden flex justify-between text-emerald-600 font-medium">
+                        <span>Discount (10%)</span>
+                        <span id="cart-discount">-৳0</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>Delivery Fee</span>
+                        <span class="font-medium">৳60</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                        <span>Total Payable</span>
+                        <span id="cart-total" class="text-brand-600">৳0</span>
+                    </div>
+                </div>
+
+                <!-- Checkout CTA -->
+                <button id="proceed-checkout-btn" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Proceed to Checkout</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==========================================
+         7. CHECKOUT & ORDER CONFIRMATION MODAL
+    =========================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col">
+            
+            <!-- Checkout Header -->
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <h2 id="checkout-modal-title" class="text-lg font-bold text-slate-900">Complete Your Order</h2>
+                <button id="close-checkout-modal" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- State A: Checkout Form -->
+            <form id="checkout-form" class="p-6 overflow-y-auto space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                        <input type="text" id="cust-name" required placeholder="e.g., Tanvir Ahmed" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+                        <input type="tel" id="cust-phone" required placeholder="e.g., 017XXXXXXXX" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
+                    <input type="email" id="cust-email" required placeholder="student@university.edu.bd" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Address *</label>
+                    <textarea id="cust-address" rows="2" required placeholder="House/Hall, Road, Area, City..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-500"></textarea>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-2">Select Payment Method *</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="Cash on Delivery" checked class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/60 text-center transition">
+                                <i class="fa-solid fa-truck-fast text-brand-600 mb-1"></i>
+                                <div class="text-xs font-bold text-slate-800">Cash on Delivery</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="bKash Mobile Banking" class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-pink-600 peer-checked:bg-pink-50/60 text-center transition">
+                                <i class="fa-solid fa-mobile-screen-button text-pink-600 mb-1"></i>
+                                <div class="text-xs font-bold text-slate-800">bKash</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="Credit / Debit Card" class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/60 text-center transition">
+                                <i class="fa-regular fa-credit-card text-indigo-600 mb-1"></i>
+                                <div class="text-xs font-bold text-slate-800">Card Payment</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Mini Order Summary Box -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                    <div class="flex justify-between text-xs font-semibold text-slate-500 uppercase">
+                        <span>Order Summary</span>
+                        <span id="checkout-item-count">0 Items</span>
+                    </div>
+                    <div id="checkout-items-preview" class="text-xs text-slate-700 space-y-1 max-h-24 overflow-y-auto"></div>
+                    <div class="border-t border-slate-200 pt-2 flex justify-between items-center font-bold text-slate-900">
+                        <span>Total Amount (incl. ৳60 delivery)</span>
+                        <span id="checkout-final-total" class="text-lg text-brand-600">৳0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition cursor-pointer">
+                    Confirm &amp; Place Order
+                </button>
+            </form>
+
+            <!-- State B: Order Confirmation Receipt -->
+            <div id="order-receipt" class="hidden p-8 text-center overflow-y-auto space-y-5">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Order Confirmed</span>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mt-2">Thank you for shopping!</h3>
+                    <p class="text-sm text-slate-500 mt-1">Your order receipt has been generated below.</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-left text-xs space-y-2.5 max-w-md mx-auto">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Order ID:</span>
+                        <span id="receipt-order-id" class="font-bold text-slate-900">#AMR-0000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Customer:</span>
+                        <span id="receipt-name" class="font-semibold text-slate-800"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Phone:</span>
+                        <span id="receipt-phone" class="font-semibold text-slate-800"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Payment Method:</span>
+                        <span id="receipt-payment" class="font-semibold text-brand-600"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Delivery To:</span>
+                        <span id="receipt-address" class="font-medium text-slate-800 text-right max-w-[200px]"></span>
+                    </div>
+                    <div class="border-t border-slate-200 pt-2 flex justify-between text-sm font-extrabold text-slate-900">
+                        <span>Total Paid/Due:</span>
+                        <span id="receipt-total" class="text-emerald-600"></span>
+                    </div>
+                </div>
+
+                <button id="done-receipt-btn" class="px-8 py-3 bg-slate-900 hover:bg-brand-600 text-white text-sm font-bold rounded-xl transition cursor-pointer">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         8. TOAST NOTIFICATION CONTAINER
+    =========================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- ==========================================
+         JAVASCRIPT APPLICATION LOGIC
+    =========================================== -->
+    <script>
+        // ------------------------------------------
+        // 1. PRODUCT CATALOG DATASET (BDT Prices)
+        // ------------------------------------------
+        const PRODUCTS = [
+            {
+                id: 1,
+                title: "Sony WH-1000XM5 Wireless ANC Headphones",
+                category: "Electronics",
+                price: 34500,
+                rating: 4.9,
+                reviews: 218,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80",
+                description: "Industry-leading noise cancellation with dual processors, 30-hour battery life, crystal-clear hands-free calling, and ultra-comfortable lightweight design for long study sessions.",
+                specs: ["30 Hours Battery + Quick Charge", "Active Noise Cancellation (8 Mics)", "Bluetooth 5.2 Multipoint Connection", "Includes Carrying Case & Audio Cable"]
+            },
+            {
+                id: 2,
+                title: "Keychron K2 Mechanical Wireless Keyboard",
+                category: "Electronics",
+                price: 9200,
+                rating: 4.8,
+                reviews: 164,
+                image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80",
+                description: "Compact 75% layout tactile mechanical keyboard designed for programmers and writers. Connects seamlessly up to 3 devices via Bluetooth or USB-C wired mode.",
+                specs: ["Gateron G Pro Brown Tactile Switches", "macOS & Windows Compatible Keycaps", "RGB Backlight with 15+ Modes", "4000mAh Rechargeable Battery"]
+            },
+            {
+                id: 3,
+                title: "Classic Minimalist Cotton Hoodie",
+                category: "Fashion",
+                price: 1850,
+                rating: 4.6,
+                reviews: 95,
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+                description: "Crafted from 320 GSM premium combed cotton fleece. Soft brushed interior keeps you warm in air-conditioned classrooms and chilly winter evenings.",
+                specs: ["100% Organic Ring-Spun Cotton", "320 GSM Heavyweight Fleece", "Pre-shrunk & Fade Resistant", "Sizes: S, M, L, XL"]
+            },
+            {
+                id: 4,
+                title: "Clean Code: Agile Software Craftsmanship",
+                category: "Books",
+                price: 1250,
+                rating: 4.9,
+                reviews: 412,
+                image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=700&q=80",
+                description: "Robert C. Martin's essential handbook for computer science students and software engineers. Learn how to write readable, maintainable, and scalable production code.",
+                specs: ["Paperback Edition (464 Pages)", "Language: English", "Publisher: Prentice Hall", "Must-read for CSE Undergraduates"]
+            },
+            {
+                id: 5,
+                title: "Waterproof Anti-Theft Laptop Backpack",
+                category: "Accessories",
+                price: 2450,
+                rating: 4.7,
+                reviews: 189,
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+                description: "Sleek commuter backpack engineered with water-repellent Oxford fabric, padded 16-inch laptop compartment, and external USB charging pass-through port.",
+                specs: ["Fits up to 16-inch MacBook / Laptop", "Water-Resistant 900D Polyester", "Built-in External USB Charging Port", "Ergonomic Breathable Back Padding"]
+            },
+            {
+                id: 6,
+                title: "Chronograph Stainless Steel Analog Watch",
+                category: "Fashion",
+                price: 4200,
+                rating: 4.5,
+                reviews: 73,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+                description: "Timeless minimalist timepiece featuring Japanese quartz movement, scratch-resistant mineral glass, and a genuine leather strap suited for formal presentations.",
+                specs: ["Japanese Quartz Precision Movement", "5 ATM Water Resistance", "40mm Brushed Stainless Case", "2-Year Official Warranty"]
+            },
+            {
+                id: 7,
+                title: "Introduction to Algorithms (CLRS 4th Ed.)",
+                category: "Books",
+                price: 1650,
+                rating: 4.8,
+                reviews: 310,
+                image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=700&q=80",
+                description: "The comprehensive textbook covering data structures, graph algorithms, dynamic programming, and NP-completeness with rigorous mathematical clarity.",
+                specs: ["4th Edition Updated Content", "High-Quality White Offset Print", "1312 Pages Comprehensive Guide", "Ideal for Competitive Programming"]
+            },
+            {
+                id: 8,
+                title: "7-in-1 Aluminum USB-C Multiport Hub",
+                category: "Accessories",
+                price: 2890,
+                rating: 4.6,
+                reviews: 142,
+                image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=700&q=80",
+                description: "Expand your laptop's connectivity instantly with 4K HDMI output, 100W Power Delivery pass-through charging, dual USB 3.0 ports, and SD/MicroSD card readers.",
+                specs: ["4K @ 60Hz HDMI Video Output", "100W USB-C PD Fast Charging", "5Gbps SuperSpeed USB 3.0 Ports", "CNC Machined Aluminum Body"]
+            }
+        ];
+
+        // ------------------------------------------
+        // 2. APPLICATION STATE & LOCALSTORAGE
+        // ------------------------------------------
+        const STORAGE_KEY = 'amarshop_cart_v1';
+        let cart = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let sortBy = 'default';
+        let promoApplied = false;
+        let currentModalProduct = null;
+        let currentModalQty = 1;
+
+        const DELIVERY_FEE = 60;
+
+        // ------------------------------------------
+        // 3. DOM ELEMENT REFERENCES
+        // ------------------------------------------
+        const productGrid = document.getElementById('product-grid');
+        const emptyState = document.getElementById('empty-state');
+        const productCountLabel = document.getElementById('product-count-label');
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const headerCategorySelect = document.getElementById('header-category-select');
+        const categoryPills = document.querySelectorAll('.category-pill');
+        const sortSelect = document.getElementById('sort-select');
+        const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+        // Cart Elements
+        const openCartBtn = document.getElementById('open-cart-btn');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartDrawerOverlay = document.getElementById('cart-drawer-overlay');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const emptyCartMsg = document.getElementById('empty-cart-msg');
+        const cartFooter = document.getElementById('cart-footer');
+        const cartBadge = document.getElementById('cart-badge');
+        const drawerCountBadge = document.getElementById('drawer-count-badge');
+        const cartSubtotalEl = document.getElementById('cart-subtotal');
+        const discountRow = document.getElementById('discount-row');
+        const cartDiscountEl = document.getElementById('cart-discount');
+        const cartTotalEl = document.getElementById('cart-total');
+        const promoInput = document.getElementById('promo-input');
+        const applyPromoBtn = document.getElementById('apply-promo-btn');
+        const promoFeedback = document.getElementById('promo-feedback');
+
+        // Product Quick View Modal Elements
+        const productModal = document.getElementById('product-modal');
+        const closeProductModalBtn = document.getElementById('close-product-modal');
+
+        // Checkout Modal Elements
+        const proceedCheckoutBtn = document.getElementById('proceed-checkout-btn');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const closeCheckoutModalBtn = document.getElementById('close-checkout-modal');
+        const checkoutForm = document.getElementById('checkout-form');
+        const orderReceipt = document.getElementById('order-receipt');
+
+        // ------------------------------------------
+        // 4. UTILITY FUNCTIONS
+        // ------------------------------------------
+        function formatCurrency(amount) {
+            return '৳' + amount.toLocaleString('en-BD');
+        }
+
+        function generateStars(rating) {
+            let starsHtml = '';
+            const fullStars = Math.floor(rating);
+            const hasHalf = rating % 1 >= 0.5;
+            for (let i = 0; i < fullStars; i++) {
+                starsHtml += '<i class="fa-solid fa-star"></i>';
+            }
+            if (hasHalf) {
+                starsHtml += '<i class="fa-solid fa-star-half-stroke"></i>';
+            }
+            return starsHtml;
+        }
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+            } catch (e) {
+                console.error('LocalStorage save failed:', e);
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgClass = type === 'success' ? 'bg-slate-900 border-emerald-500/40' : 'bg-rose-950 border-rose-500/40';
+            const iconClass = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-exclamation text-rose-400';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border ${bgClass} text-white text-sm font-medium shadow-xl transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-base"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // ------------------------------------------
+        // 5. RENDER PRODUCTS & FILTERING
+        // ------------------------------------------
+        function renderProducts() {
+            // Filter by category and search term
+            let filtered = PRODUCTS.filter(product => {
+                const matchesCategory = activeCategory === 'All' || product.category === activeCategory;
+                const query = searchQuery.toLowerCase().trim();
+                const matchesSearch = product.title.toLowerCase().includes(query) ||
+                                      product.category.toLowerCase().includes(query) ||
+                                      product.description.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Sort filtered list
+            if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            // Update count label
+            productCountLabel.textContent = `Showing ${filtered.length} product${filtered.length !== 1 ? 's' : ''}`;
+
+            // Handle empty state
+            if (filtered.length === 0) {
+                productGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            // Render cards
+            productGrid.innerHTML = filtered.map(product => `
+                <article class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-brand-200 transition-all duration-300 flex flex-col">
+                    <!-- Product Image Container -->
+                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <img src="${product.image}" 
+                             onerror="this.src='https://placehold.co/600x450/f1f5f9/475569?text=${encodeURIComponent(product.title)}'"
+                             alt="${product.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-slate-800 text-[11px] font-bold shadow-xs">
+                            ${product.category}
+                        </span>
+                        <button onclick="openProductModal(${product.id})" 
+                                aria-label="View details for ${product.title}"
+                                class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-slate-900/85 hover:bg-brand-600 text-white text-xs font-semibold backdrop-blur-xs opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-regular fa-eye"></i>
+                            <span>View Details</span>
+                        </button>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center gap-1.5 text-amber-400 text-xs mb-1.5">
+                                ${generateStars(product.rating)}
+                                <span class="text-slate-500 font-medium ml-1">${product.rating} (${product.reviews})</span>
+                            </div>
+                            <h3 onclick="openProductModal(${product.id})" class="font-bold text-slate-900 text-base leading-snug line-clamp-2 group-hover:text-brand-600 transition cursor-pointer">
+                                ${product.title}
+                            </h3>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Price</span>
+                                <span class="text-lg font-extrabold text-slate-900">${formatCurrency(product.price)}</span>
+                            </div>
+                            <button onclick="addToCart(${product.id}, 1)" 
+                                    class="px-3.5 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white font-semibold text-xs transition-colors duration-200 flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function setCategoryFilter(category) {
+            activeCategory = category;
+            headerCategorySelect.value = category;
+            categoryPills.forEach(pill => {
+                if (pill.dataset.category === category) {
+                    pill.className = 'category-pill active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition cursor-pointer whitespace-nowrap';
+                } else {
+                    pill.className = 'category-pill px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-brand-600 transition cursor-pointer whitespace-nowrap';
+                }
+            });
+            renderProducts();
+        }
+
+        function quickFilter(category) {
+            setCategoryFilter(category);
+            document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ------------------------------------------
+        // 6. PRODUCT QUICK VIEW MODAL LOGIC
+        // ------------------------------------------
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            currentModalProduct = product;
+            currentModalQty = 1;
+
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-title').textContent = product.title;
+            document.getElementById('modal-rating').innerHTML = generateStars(product.rating);
+            document.getElementById('modal-reviews').textContent = `${product.rating} (${product.reviews} verified reviews)`;
+            document.getElementById('modal-price').textContent = formatCurrency(product.price);
+            document.getElementById('modal-desc').textContent = product.description;
+            document.getElementById('modal-qty-val').textContent = currentModalQty;
+
+            const specsList = document.getElementById('modal-specs');
+            specsList.innerHTML = product.specs.map(spec => `<li>${spec}</li>`).join('');
+
+            productModal.classList.remove('hidden');
+            productModal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            productModal.classList.add('hidden');
+            productModal.classList.remove('flex');
+            currentModalProduct = null;
+        }
+
+        document.getElementById('modal-qty-minus').addEventListener('click', () => {
+            if (currentModalQty > 1) {
+                currentModalQty--;
+                document.getElementById('modal-qty-val').textContent = currentModalQty;
+            }
+        });
+
+        document.getElementById('modal-qty-plus').addEventListener('click', () => {
+            currentModalQty++;
+            document.getElementById('modal-qty-val').textContent = currentModalQty;
+        });
+
+        document.getElementById('modal-add-cart-btn').addEventListener('click', () => {
+            if (currentModalProduct) {
+                addToCart(currentModalProduct.id, currentModalQty);
+                closeProductModal();
+            }
+        });
+
+        closeProductModalBtn.addEventListener('click', closeProductModal);
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) closeProductModal();
+        });
+
+        // ------------------------------------------
+        // 7. SHOPPING CART MANAGEMENT
+        // ------------------------------------------
+        function addToCart(productId, quantity = 1) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += quantity;
+            } else {
+                cart.push({
+                    id: product.id,
+                    title: product.title,
+                    price: product.price,
+                    image: product.image,
+                    category: product.category,
+                    qty: quantity
+                });
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            showToast(`Added "${product.title.slice(0, 24)}..." to cart`);
+        }
+
+        function updateCartQuantity(productId, delta) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].qty += delta;
+            if (cart[itemIndex].qty <= 0) {
+                const removedTitle = cart[itemIndex].title;
+                cart.splice(itemIndex, 1);
+                showToast(`Removed "${removedTitle.slice(0, 22)}..." from cart`, 'error');
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            const item = cart.find(i => i.id === productId);
+            cart = cart.filter(i => i.id !== productId);
+            saveCartToStorage();
+            updateCartUI();
+            if (item) {
+                showToast(`Removed "${item.title.slice(0, 22)}..." from cart`, 'error');
+            }
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discount = promoApplied ? Math.round(subtotal * 0.10) : 0;
+            const total = subtotal > 0 ? (subtotal - discount + DELIVERY_FEE) : 0;
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            return { subtotal, discount, total, totalItems };
+        }
+
+        function updateCartUI() {
+            const { subtotal, discount, total, totalItems } = calculateTotals();
+
+            // Update Badges
+            cartBadge.textContent = totalItems;
+            drawerCountBadge.textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''}`;
+
+            // Toggle Empty State vs Items List
+            if (cart.length === 0) {
+                cartItemsContainer.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+                emptyCartMsg.classList.remove('hidden');
+                return;
+            }
+
+            cartItemsContainer.classList.remove('hidden');
+            cartFooter.classList.remove('hidden');
+            emptyCartMsg.classList.add('hidden');
+
+            // Render Cart Items
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="flex gap-3.5 bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
+                    <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-lg object-cover bg-slate-100 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">${item.title}</h4>
+                            <button onclick="removeFromCart(${item.id})" title="Remove item" class="text-slate-400 hover:text-rose-500 transition cursor-pointer">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="text-xs font-extrabold text-brand-600 mt-1">${formatCurrency(item.price * item.qty)}</div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-[11px] text-slate-400">${formatCurrency(item.price)} each</span>
+                            <div class="flex items-center border border-slate-200 rounded-lg bg-slate-50">
+                                <button onclick="updateCartQuantity(${item.id}, -1)" class="w-6 h-6 text-xs font-bold text-slate-600 hover:text-brand-600 cursor-pointer">-</button>
+                                <span class="w-7 text-center text-xs font-semibold">${item.qty}</span>
+                                <button onclick="updateCartQuantity(${item.id}, 1)" class="w-6 h-6 text-xs font-bold text-slate-600 hover:text-brand-600 cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update Financial Summary
+            cartSubtotalEl.textContent = formatCurrency(subtotal);
+            if (promoApplied) {
+                discountRow.classList.remove('hidden');
+                cartDiscountEl.textContent = `-${formatCurrency(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+            cartTotalEl.textContent = formatCurrency(total);
+        }
+
+        // Promo Code Handler
+        applyPromoBtn.addEventListener('click', () => {
+            const code = promoInput.value.trim().toUpperCase();
+            promoFeedback.classList.remove('hidden');
+
+            if (code === 'STUDENT10') {
+                promoApplied = true;
+                promoFeedback.textContent = 'Promo code STUDENT10 applied! You saved 10%.';
+                promoFeedback.className = 'text-xs mt-1.5 text-emerald-600 font-semibold';
+                updateCartUI();
+                showToast('10% Student Discount Applied!');
+            } else {
+                promoApplied = false;
+                promoFeedback.textContent = 'Invalid code. Try entering STUDENT10';
+                promoFeedback.className = 'text-xs mt-1.5 text-rose-500 font-medium';
+                updateCartUI();
+            }
+        });
+
+        // Drawer Open/Close Controls
+        function openCartDrawer() {
+            cartDrawerOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                cartDrawer.classList.remove('translate-x-full');
+            });
+        }
+
+        function closeCartDrawer() {
+            cartDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                cartDrawerOverlay.classList.add('hidden');
+            }, 300);
+        }
+
+        openCartBtn.addEventListener('click', openCartDrawer);
+        closeCartBtn.addEventListener('click', closeCartDrawer);
+        document.getElementById('continue-shopping-btn').addEventListener('click', closeCartDrawer);
+        cartDrawerOverlay.addEventListener('click', (e) => {
+            if (e.target === cartDrawerOverlay) closeCartDrawer();
+        });
+
+        // ------------------------------------------
+        // 8. CHECKOUT & ORDER RECEIPT FLOW
+        // ------------------------------------------
+        proceedCheckoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+            closeCartDrawer();
+
+            const { total, totalItems } = calculateTotals();
+            document.getElementById('checkout-item-count').textContent = `${totalItems} Item${totalItems !== 1 ? 's' : ''}`;
+            document.getElementById('checkout-final-total').textContent = formatCurrency(total);
+
+            const previewContainer = document.getElementById('checkout-items-preview');
+            previewContainer.innerHTML = cart.map(item => `
+                <div class="flex justify-between">
+                    <span class="truncate pr-2">${item.qty}x ${item.title}</span>
+                    <span class="font-semibold shrink-0">${formatCurrency(item.price * item.qty)}</span>
+                </div>
+            `).join('');
+
+            // Reset modal to Form state
+            document.getElementById('checkout-modal-title').textContent = 'Complete Your Order';
+            checkoutForm.classList.remove('hidden');
+            orderReceipt.classList.add('hidden');
+
+            checkoutModal.classList.remove('hidden');
+            checkoutModal.classList.add('flex');
+        });
+
+        function closeCheckoutModal() {
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        }
+
+        closeCheckoutModalBtn.addEventListener('click', closeCheckoutModal);
+        document.getElementById('done-receipt-btn').addEventListener('click', closeCheckoutModal);
+
+        checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+            const { total } = calculateTotals();
+
+            // Generate Random Order ID
+            const orderId = '#AMR-' + Math.floor(100000 + Math.random() * 900000);
+
+            // Populate Receipt
+            document.getElementById('receipt-order-id').textContent = orderId;
+            document.getElementById('receipt-name').textContent = name;
+            document.getElementById('receipt-phone').textContent = phone;
+            document.getElementById('receipt-payment').textContent = paymentMethod;
+            document.getElementById('receipt-address').textContent = address;
+            document.getElementById('receipt-total').textContent = formatCurrency(total);
+
+            // Clear Cart after successful order
+            cart = [];
+            promoApplied = false;
+            promoInput.value = '';
+            promoFeedback.classList.add('hidden');
+            saveCartToStorage();
+            updateCartUI();
+            checkoutForm.reset();
+
+            // Switch to Confirmation Receipt View
+            document.getElementById('checkout-modal-title').textContent = 'Order Receipt';
+            checkoutForm.classList.add('hidden');
+            orderReceipt.classList.remove('hidden');
+            showToast('Order placed successfully!');
+        });
+
+        // ------------------------------------------
+        // 9. SEARCH, SORT & FILTER EVENT LISTENERS
+        // ------------------------------------------
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+            renderProducts();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderProducts();
+        });
+
+        headerCategorySelect.addEventListener('change', (e) => {
+            setCategoryFilter(e.target.value);
+        });
+
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                setCategoryFilter(pill.dataset.category);
+            });
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+            sortBy = e.target.value;
+            renderProducts();
+        });
+
+        resetFiltersBtn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            sortBy = 'default';
+            sortSelect.value = 'default';
+            setCategoryFilter('All');
+        });
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeCartDrawer();
+                closeCheckoutModal();
+            }
+        });
+
+        // ------------------------------------------
+        // 10. INITIALIZE APP ON LOAD
+        // ------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
