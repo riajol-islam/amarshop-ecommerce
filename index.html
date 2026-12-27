@@ -3,109 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AmarShop — Cart & Checkout</title>
+  <title>AmarShop — Products</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- Navbar -->
   <header class="bg-white shadow-sm sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       <a href="index.html" class="text-2xl font-bold text-indigo-600 flex items-center gap-2">
         <span>🛒</span> AmarShop
       </a>
+
+      <!-- Search Bar -->
+      <div class="hidden md:flex flex-1 max-w-md">
+        <input id="searchInput" type="text" placeholder="Search products..."
+          class="w-full border border-slate-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <!-- Navigation Links -->
       <nav class="flex items-center gap-4 text-sm font-medium">
-        <a href="index.html" class="text-slate-600 hover:text-indigo-600">← Back to Shop</a>
-        <a href="cart.html" class="text-indigo-600 font-semibold">Cart</a>
+        <a href="index.html" class="text-indigo-600 font-semibold">Home</a>
+        <a href="cart.html" class="relative bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition flex items-center gap-2">
+          <span>Cart</span>
+          <span id="cartCount" class="bg-white text-indigo-600 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </a>
       </nav>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="px-4 pb-3 md:hidden">
+      <input id="searchInputMobile" type="text" placeholder="Search products..."
+        class="w-full border border-slate-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
-    <h1 class="text-2xl font-bold mb-6">Your Shopping Cart & Checkout</h1>
-
-    <!-- Empty Cart State -->
-    <div id="emptyCart" class="hidden bg-white rounded-xl border border-slate-200 p-12 text-center">
-      <p class="text-4xl mb-3">🛍️</p>
-      <h2 class="text-xl font-bold text-slate-700">Your cart is empty</h2>
-      <p class="text-slate-500 text-sm mt-1 mb-6">Add some products from the shop to proceed.</p>
-      <a href="index.html" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition">
-        Browse Products
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-10 px-4">
+    <div class="max-w-6xl mx-auto text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">Welcome to AmarShop</h1>
+        <p class="text-indigo-100 text-sm md:text-base">Use promo code <span class="bg-white/20 px-2 py-0.5 rounded font-mono font-bold">STUDENT10</span> at checkout for 10% OFF!</p>
+      </div>
+      <a href="cart.html" class="bg-white text-indigo-600 font-semibold px-6 py-2.5 rounded-lg shadow hover:bg-indigo-50 transition">
+        Go to Cart & Checkout →
       </a>
     </div>
+  </section>
 
-    <!-- Cart + Checkout Grid -->
-    <div id="cartLayout" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Left: Cart Items -->
-      <div class="lg:col-span-2 space-y-4" id="cartItems"></div>
-
-      <!-- Right: Summary & Checkout Form -->
-      <div class="bg-white rounded-xl border border-slate-200 p-5 h-fit shadow-sm">
-        <h2 class="text-lg font-bold mb-4">Order Summary</h2>
-
-        <!-- Promo Code -->
-        <div class="flex gap-2 mb-4">
-          <input id="promoInput" type="text" placeholder="Promo code (STUDENT10)"
-            class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <button id="applyPromoBtn" class="bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-900">
-            Apply
-          </button>
-        </div>
-        <p id="promoMsg" class="text-xs mb-4 hidden"></p>
-
-        <!-- Price Breakdown -->
-        <div class="space-y-2 text-sm border-t border-slate-100 pt-3 mb-5">
-          <div class="flex justify-between">
-            <span class="text-slate-600">Subtotal</span>
-            <span id="subtotalText" class="font-medium">৳0</span>
-          </div>
-          <div class="flex justify-between text-emerald-600">
-            <span>Discount (10%)</span>
-            <span id="discountText">-৳0</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-slate-600">Delivery Charge</span>
-            <span class="font-medium">৳60</span>
-          </div>
-          <div class="flex justify-between text-base font-bold border-t border-slate-200 pt-2 mt-2">
-            <span>Total</span>
-            <span id="totalText" class="text-indigo-600">৳0</span>
-          </div>
-        </div>
-
-        <!-- Checkout Form -->
-        <form id="checkoutForm" class="space-y-3 border-t border-slate-100 pt-4">
-          <h3 class="font-semibold text-sm">Delivery Details</h3>
-          <input id="custName" type="text" required placeholder="Full Name"
-            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <input id="custAddress" type="text" required placeholder="Delivery Address"
-            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <select id="payMethod" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="Cash on Delivery">Cash on Delivery</option>
-            <option value="bKash">bKash</option>
-            <option value="Nagad">Nagad</option>
-            <option value="Card">Debit / Credit Card</option>
-          </select>
-          <button type="submit" class="w-full bg-indigo-600 text-white py-2.5 rounded-lg font-semibold text-sm hover:bg-indigo-700 transition mt-2">
-            Place Order
-          </button>
-        </form>
+  <!-- Filters & Sort -->
+  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+      <!-- Category Buttons -->
+      <div id="categoryFilters" class="flex flex-wrap gap-2">
+        <button data-cat="All" class="cat-btn bg-indigo-600 text-white px-4 py-1.5 rounded-full text-sm font-medium">All</button>
+        <button data-cat="Electronics" class="cat-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium hover:border-indigo-500">Electronics</button>
+        <button data-cat="Fashion" class="cat-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium hover:border-indigo-500">Fashion</button>
+        <button data-cat="Books" class="cat-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium hover:border-indigo-500">Books</button>
       </div>
+
+      <!-- Sort Dropdown -->
+      <select id="sortSelect" class="border border-slate-300 bg-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <option value="default">Sort by: Default</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
     </div>
 
-    <!-- Receipt Modal -->
-    <div id="receiptModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl text-center">
-        <div class="text-4xl mb-2">✅</div>
-        <h2 class="text-2xl font-bold text-slate-800">Order Confirmed!</h2>
-        <p class="text-sm text-slate-500 mt-1 mb-4">Thank you for shopping with AmarShop.</p>
-        <div id="receiptDetails" class="bg-slate-50 rounded-lg p-4 text-left text-sm space-y-1 mb-5 border border-slate-200"></div>
-        <a href="index.html" class="inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-700">
-          Continue Shopping
-        </a>
-      </div>
-    </div>
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <p id="noResults" class="hidden text-center text-slate-500 py-12">No products found matching your search.</p>
   </main>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 relative shadow-xl">
+      <button id="closeModal" class="absolute top-3 right-3 text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      <img id="modalImg" src="" alt="" class="w-full h-48 object-cover rounded-lg mb-4" />
+      <span id="modalCat" class="text-xs font-semibold uppercase tracking-wide text-indigo-600"></span>
+      <h2 id="modalTitle" class="text-xl font-bold mt-1"></h2>
+      <p id="modalDesc" class="text-sm text-slate-600 mt-2"></p>
+      <div class="flex items-center justify-between mt-5">
+        <span id="modalPrice" class="text-2xl font-bold text-slate-900"></span>
+        <button id="modalAddBtn" class="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 rounded-lg shadow-lg text-sm z-50">
+    Added to cart!
+  </div>
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-sm text-slate-500 mt-auto">
@@ -113,110 +103,133 @@
   </footer>
 
   <script>
+    const products = [
+      { id: 1, name: "Wireless Bluetooth Headphones", category: "Electronics", price: 1850, desc: "Noise-isolating over-ear headphones with 20-hour battery life.", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" },
+      { id: 2, name: "Smart Fitness Watch", category: "Electronics", price: 2400, desc: "Track heart rate, steps, sleep, and notifications in style.", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" },
+      { id: 3, name: "Minimalist Cotton Hoodie", category: "Fashion", price: 1200, desc: "Soft breathable cotton hoodie perfect for everyday wear.", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80" },
+      { id: 4, name: "Running Sneakers", category: "Fashion", price: 2100, desc: "Lightweight cushioned sneakers built for comfort and speed.", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" },
+      { id: 5, name: "Clean Code (Paperback)", category: "Books", price: 450, desc: "A handbook of agile software craftsmanship for developers.", img: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=80" },
+      { id: 6, name: "Data Structures & Algorithms", category: "Books", price: 550, desc: "Essential guide for competitive programming and interviews.", img: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=600&q=80" }
+    ];
+
     let cart = JSON.parse(localStorage.getItem("amarshop_cart")) || [];
-    let promoApplied = false;
-    const DELIVERY_CHARGE = 60;
+    let selectedCategory = "All";
+    let searchQuery = "";
+    let sortBy = "default";
 
     function saveCart() {
       localStorage.setItem("amarshop_cart", JSON.stringify(cart));
-      renderCart();
+      updateCartCount();
     }
 
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
+    function updateCartCount() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalItems;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2000);
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
       }
       saveCart();
+      showToast(`"${product.name}" added to cart!`);
     }
 
-    function removeItem(id) {
-      cart = cart.filter(i => i.id !== id);
-      saveCart();
+    function openQuickView(id) {
+      const p = products.find(item => item.id === id);
+      document.getElementById("modalImg").src = p.img;
+      document.getElementById("modalCat").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalPrice").textContent = `৳${p.price}`;
+      document.getElementById("modalAddBtn").onclick = () => {
+        addToCart(p.id);
+        document.getElementById("quickViewModal").classList.add("hidden");
+      };
+      document.getElementById("quickViewModal").classList.remove("hidden");
     }
 
-    function renderCart() {
-      const emptyCart = document.getElementById("emptyCart");
-      const cartLayout = document.getElementById("cartLayout");
-      const cartItems = document.getElementById("cartItems");
+    function renderProducts() {
+      let filtered = products.filter(p => {
+        const matchCat = selectedCategory === "All" || p.category === selectedCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
 
-      if (cart.length === 0) {
-        emptyCart.classList.remove("hidden");
-        cartLayout.classList.add("hidden");
+      if (sortBy === "low") filtered.sort((a, b) => a.price - b.price);
+      if (sortBy === "high") filtered.sort((a, b) => b.price - a.price);
+
+      const grid = document.getElementById("productGrid");
+      const noResults = document.getElementById("noResults");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        noResults.classList.remove("hidden");
         return;
       }
+      noResults.classList.add("hidden");
 
-      emptyCart.classList.add("hidden");
-      cartLayout.classList.remove("hidden");
-
-      cartItems.innerHTML = cart.map(item => `
-        <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
-          <img src="${item.img}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg" />
-          <div class="flex-1">
-            <h3 class="font-bold text-slate-800">${item.name}</h3>
-            <p class="text-sm text-slate-500">${item.category}</p>
-            <p class="font-bold text-indigo-600 mt-1">৳${item.price}</p>
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:shadow-md transition">
+          <img src="${p.img}" alt="${p.name}" onclick="openQuickView(${p.id})"
+            class="w-full h-48 object-cover cursor-pointer hover:opacity-95 transition" />
+          <div class="p-4 flex flex-col flex-1">
+            <span class="text-xs font-semibold text-indigo-600 uppercase">${p.category}</span>
+            <h3 onclick="openQuickView(${p.id})" class="text-lg font-bold mt-1 cursor-pointer hover:text-indigo-600">${p.name}</h3>
+            <p class="text-xs text-slate-500 mt-1 flex-1">${p.desc}</p>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
+              <span class="text-xl font-bold text-slate-900">৳${p.price}</span>
+              <button onclick="addToCart(${p.id})"
+                class="bg-indigo-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition">
+                Add to Cart
+              </button>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="changeQty(${item.id}, -1)" class="w-8 h-8 rounded bg-slate-100 hover:bg-slate-200 font-bold">-</button>
-            <span class="w-6 text-center font-semibold text-sm">${item.qty}</span>
-            <button onclick="changeQty(${item.id}, 1)" class="w-8 h-8 rounded bg-slate-100 hover:bg-slate-200 font-bold">+</button>
-          </div>
-          <button onclick="removeItem(${item.id})" class="text-red-500 hover:text-red-700 text-sm font-medium ml-2">Remove</button>
         </div>
       `).join("");
-
-      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
-      const total = subtotal - discount + DELIVERY_CHARGE;
-
-      document.getElementById("subtotalText").textContent = `৳${subtotal}`;
-      document.getElementById("discountText").textContent = `-৳${discount}`;
-      document.getElementById("totalText").textContent = `৳${total}`;
     }
 
-    document.getElementById("applyPromoBtn").addEventListener("click", () => {
-      const code = document.getElementById("promoInput").value.trim().toUpperCase();
-      const msg = document.getElementById("promoMsg");
-      msg.classList.remove("hidden");
-
-      if (code === "STUDENT10") {
-        promoApplied = true;
-        msg.textContent = "Promo code STUDENT10 applied! (10% discount)";
-        msg.className = "text-xs mb-4 text-emerald-600 font-medium";
-      } else {
-        promoApplied = false;
-        msg.textContent = "Invalid promo code. Try STUDENT10.";
-        msg.className = "text-xs mb-4 text-red-500 font-medium";
-      }
-      renderCart();
+    // Event Listeners
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedCategory = btn.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.className = "cat-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium hover:border-indigo-500";
+        });
+        btn.className = "cat-btn bg-indigo-600 text-white px-4 py-1.5 rounded-full text-sm font-medium";
+        renderProducts();
+      });
     });
 
-    document.getElementById("checkoutForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const name = document.getElementById("custName").value;
-      const address = document.getElementById("custAddress").value;
-      const method = document.getElementById("payMethod").value;
-      const total = document.getElementById("totalText").textContent;
-      const orderId = "AS-" + Math.floor(100000 + Math.random() * 900000);
-
-      document.getElementById("receiptDetails").innerHTML = `
-        <p><strong>Order ID:</strong> ${orderId}</p>
-        <p><strong>Customer:</strong> ${name}</p>
-        <p><strong>Address:</strong> ${address}</p>
-        <p><strong>Payment:</strong> ${method}</p>
-        <p><strong>Total Paid:</strong> <span class="text-indigo-600 font-bold">${total}</span></p>
-      `;
-
-      cart = [];
-      promoApplied = false;
-      localStorage.removeItem("amarshop_cart");
-      document.getElementById("receiptModal").classList.remove("hidden");
+    ["searchInput", "searchInputMobile"].forEach(id => {
+      document.getElementById(id).addEventListener("input", e => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
     });
 
-    renderCart();
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("quickViewModal").classList.add("hidden");
+    });
+
+    updateCartCount();
+    renderProducts();
   </script>
 </body>
 </html>
